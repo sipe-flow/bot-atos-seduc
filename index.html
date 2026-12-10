@@ -1936,11 +1936,6 @@ async function carregarDadosPlanilhaOnline() {
               continue;
             }
 
-            // 2. FILTRO DE CONTEÚDO: Estritamente Educação Profissional conforme as 4 regras
-            if (!isEducacaoProfissionalProcesso(tipoAto)) {
-              continue;
-            }
-
             // 3. IDENTIFICAÇÃO E ASSOCIAÇÃO À RESPECTIVA ETEC (COM POLOS E EXTENSÕES)
             let codEtec = 0;
             const matchCod = instTexto.match(/\b(5002|617|1437|4858|2392|3905|867|321|5009|3337|5008|1621|5003|5010|657|5107|656|96)\b/);
@@ -2329,7 +2324,7 @@ async function carregarDadosPlanilhaOnline() {
 
     function isActiveProcessStatus(sit) {
       const s = normalizeText(sit);
-      return s === `EM ANDAMENTO` || s === `RECEBER PROCESSO` || s === `CADASTRANDO`;
+      return s !== '' &amp;&amp; s !== 'FINALIZADO' &amp;&amp; s !== 'ARQUIVADO';
     }
 
     function findMatchingProcess(atoRow, processosList) {
