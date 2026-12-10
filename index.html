@@ -2324,7 +2324,7 @@ async function carregarDadosPlanilhaOnline() {
 
     function isActiveProcessStatus(sit) {
       const s = normalizeText(sit);
-      return s !== '' & s !== 'FINALIZADO' && s !== 'ARQUIVADO';
+      return s !== '' && s !== 'FINALIZADO' && s !== 'ARQUIVADO';
     }
 
     function findMatchingProcess(atoRow, processosList) {
