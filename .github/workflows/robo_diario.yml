@@ -1,8 +1,8 @@
 name: Rotina Diaria - Extracao de Atos
 
 on:
-  schedule:
-    - cron: '0 10 * * 1-5'
+  # schedule:
+    # - cron: '0 10 * * 1-5'
   workflow_dispatch:
     inputs:
       escola:
